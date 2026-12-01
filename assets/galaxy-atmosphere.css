@@ -769,8 +769,8 @@ nav .text-2xl.font-bold {
 }
 
 /* Neutralize Outer <a> wrapper so ONLY the inner <div> is the single capsule pill */
-nav a.relative.group,
-nav a:not(.flex-shrink-0) {
+nav:not(.ks-seo-nav) a.relative.group,
+nav:not(.ks-seo-nav) a:not(.flex-shrink-0):not(.ks-seo-link) {
   background: transparent !important;
   border: none !important;
   padding: 0 !important;
@@ -925,15 +925,18 @@ nav .md\:hidden > div {
   margin: 6px 12px 14px 12px !important;
 }
 
-nav .md\:hidden a {
+nav .md\:hidden a:not(.flex-shrink-0),
+nav div.md\:hidden a {
   border-radius: 9999px !important;
-  height: 40px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  width: 100% !important;
   display: flex !important;
   align-items: center !important;
   padding: 0 16px !important;
   font-size: 14px !important;
   font-weight: 500 !important;
-  margin-bottom: 6px !important;
+  margin: 0 0 6px 0 !important;
   border: 1px solid transparent !important;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
   box-sizing: border-box !important;
@@ -1155,13 +1158,18 @@ input:focus, textarea:focus {
  * 13. Responsive Design & Hierarchy Guardrails
  * ------------------------------------------------------------- */
 /* Hero Navbar Clearance & Compact Spacing:
-   Positions "Khandeshwar" naturally under the fixed navbar so everything fits on one screen without scrolling */
+   Positions "Khandeshwar" cleanly under the fixed navbar with generous breathing room */
 .ks-is-home .min-h-screen.flex.items-center.justify-center,
 .ks-is-home .min-h-screen {
-  padding-top: clamp(55px, 7vh, 75px) !important;
-  padding-bottom: clamp(12px, 2vh, 24px) !important;
+  padding-top: clamp(72px, 8.8vh, 92px) !important;
+  padding-bottom: clamp(24px, 4vh, 48px) !important;
   min-height: 100vh !important;
   box-sizing: border-box !important;
+}
+
+/* Keep Home 100% clean full-viewport canvas without an 88px footer overhang */
+body.ks-is-home footer {
+  display: none !important;
 }
 
 .ks-is-home .min-h-screen h1 {
@@ -1260,8 +1268,8 @@ input:focus, textarea:focus {
   font-size: 0.82rem !important;
 }
 
-/* On Desktop Displays: Prevent home vertical scrolling completely so it fits 100vh like the reference image */
-@media (min-height: 600px) and (min-width: 1024px) {
+/* On Desktop Displays: Keep clean single-viewport Home canvas while Continuous Flow wheel/touch engine routes smoothly on scroll */
+@media (min-height: 600px) and (min-width: 768px) {
   body.ks-is-home {
     overflow-y: hidden !important;
     height: 100vh !important;
@@ -1569,8 +1577,21 @@ button.fixed.bottom-6.right-6.rounded-full {
 }
 
 .ks-proj-icon {
-  font-size: 1.1rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+  background: rgba(7, 23, 29, 0.85) !important;
+  border: 1px solid rgba(0, 229, 229, 0.28) !important;
+  box-shadow: 0 0 12px rgba(0, 229, 229, 0.14) !important;
+  flex-shrink: 0 !important;
   line-height: 1 !important;
+}
+
+.ks-proj-icon svg {
+  filter: drop-shadow(0 0 6px currentColor);
 }
 
 .ks-td-actions {
@@ -1691,5 +1712,539 @@ button.fixed.bottom-6.right-6.rounded-full {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* -------------------------------------------------------------
+ * 17. Responsive SEO Landing Page Header, Navigation & Layout
+ * ------------------------------------------------------------- */
+.ks-seo-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 120 !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  background: rgba(5, 18, 24, 0.9) !important;
+  border-bottom: 1px solid rgba(0, 229, 229, 0.22) !important;
+  padding: 12px max(16px, env(safe-area-inset-left, 16px)) 12px max(16px, env(safe-area-inset-right, 16px)) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55) !important;
+}
+
+.ks-seo-brand {
+  font-weight: 800 !important;
+  font-size: clamp(0.98rem, 4vw, 1.15rem) !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  letter-spacing: -0.02em !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.ks-seo-brand span {
+  background: linear-gradient(135deg, #00E5E5, #00CFFF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ks-seo-nav {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: flex !important;
+  gap: 16px !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.ks-seo-nav a.ks-seo-link {
+  color: #cbd5e1 !important;
+  text-decoration: none !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  padding: 6px 10px !important;
+  border-radius: 9999px !important;
+  transition: color 0.2s ease, background 0.2s ease !important;
+}
+
+.ks-seo-nav a.ks-seo-link:hover {
+  color: #00E5E5 !important;
+  background: rgba(0, 229, 229, 0.1) !important;
+}
+
+.ks-seo-nav a.ks-seo-wa-btn,
+.ks-seo-wa-cta {
+  background: #25D366 !important;
+  color: #05140b !important;
+  font-weight: 700 !important;
+  padding: 8px 14px !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  font-size: 13px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35) !important;
+}
+
+.ks-seo-menu-btn {
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+  background: rgba(7, 26, 34, 0.85) !important;
+  border: 1px solid rgba(0, 229, 229, 0.32) !important;
+  color: #e2e8f0 !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+}
+
+.ks-seo-main {
+  max-width: 960px;
+  margin: 96px auto 96px auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+  color: #f1f5f9;
+  line-height: 1.7;
+}
+
+@media (max-width: 767px) {
+  .ks-seo-menu-btn {
+    display: inline-flex !important;
+  }
+
+  .ks-seo-nav {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 14px !important;
+    background: rgba(6, 21, 27, 0.97) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    border: 1px solid rgba(0, 229, 229, 0.3) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85) !important;
+  }
+
+  .ks-seo-nav.ks-seo-nav-open {
+    display: flex !important;
+  }
+
+  .ks-seo-nav a.ks-seo-link {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    padding: 0 14px !important;
+    background: rgba(7, 26, 34, 0.72) !important;
+    border: 1px solid rgba(0, 229, 229, 0.18) !important;
+    font-size: 15px !important;
+  }
+
+  .ks-seo-nav a.ks-seo-wa-btn {
+    min-height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  .ks-seo-main {
+    margin: 82px auto 100px auto !important;
+    padding: 0 16px !important;
+  }
+
+  .ks-seo-card,
+  .ks-seo-banner {
+    padding: 20px 18px !important;
+    border-radius: 16px !important;
+  }
+}
+
+/* -------------------------------------------------------------
+ * 18. Comprehensive Mobile UX, Touch Targets & Table Card Optimization
+ * ------------------------------------------------------------- */
+button,
+a,
+.ks-filter-btn,
+.ks-chip,
+.ks-cta-pill {
+  touch-action: manipulation;
+}
+
+@media (max-width: 767px) {
+  /* Prevent mobile Safari automatic zoom when focusing inputs */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  /* Clear bottom fixed WhatsApp + KS AI Launcher on all subpages */
+  footer {
+    padding-bottom: max(90px, calc(env(safe-area-inset-bottom, 16px) + 74px)) !important;
+  }
+
+  /* Prevent overflowing long emails/URLs on narrow screens */
+  a,
+  p,
+  li,
+  span,
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+
+  /* Home Hero mobile ergonomics */
+  .ks-is-home .min-h-screen,
+  .ks-is-home .min-h-screen.flex.items-center.justify-center {
+    padding-top: 72px !important;
+    padding-bottom: 92px !important;
+    align-items: flex-start !important;
+  }
+
+  .ks-is-home .min-h-screen > .relative.z-10 {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .ks-is-home .min-h-screen h1 span {
+    font-size: clamp(2rem, 9.2vw, 2.85rem) !important;
+    line-height: 1.18 !important;
+  }
+
+  .ks-hero-subtitle,
+  .ks-is-home .min-h-screen h1 + p,
+  .ks-is-home .min-h-screen p.text-xl {
+    font-size: clamp(0.98rem, 4.2vw, 1.18rem) !important;
+    margin-bottom: 0.65rem !important;
+  }
+
+  .ks-hero-bio,
+  .ks-is-home .min-h-screen p.text-lg {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 1.1rem !important;
+  }
+
+  .ks-hero-cta {
+    width: 100% !important;
+    gap: 0.7rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .ks-hero-cta > a {
+    width: 100% !important;
+    max-width: 290px !important;
+    padding: 0 !important;
+  }
+
+  .ks-hero-cta button {
+    width: 100% !important;
+    min-height: 46px !important;
+    justify-content: center !important;
+    font-size: 0.95rem !important;
+    padding: 0.65rem 1.25rem !important;
+  }
+
+  .ks-social-dock {
+    gap: 0.75rem !important;
+    margin-bottom: 1.1rem !important;
+  }
+
+  .ks-social-btn {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  /* Suppress bottom ChevronDown on mobile so it never collides with floating WhatsApp/AI buttons */
+  .ks-is-home .min-h-screen > div.absolute.bottom-8 {
+    display: none !important;
+  }
+
+  /* Subpage headings and card spacing */
+  body.ks-is-subpage .pt-20 {
+    padding-top: 5.25rem !important;
+  }
+
+  body.ks-is-subpage h1.text-5xl,
+  h1.text-5xl {
+    font-size: clamp(1.95rem, 8.2vw, 2.6rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  h2.text-3xl {
+    font-size: clamp(1.4rem, 5.8vw, 1.85rem) !important;
+  }
+
+  .py-12 {
+    padding-top: 1.5rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .mb-16 {
+    margin-bottom: 2.25rem !important;
+  }
+
+  .rounded-2xl.p-8,
+  .rounded-xl.p-8 {
+    padding: 1.25rem !important;
+  }
+
+  /* About page avatar scale on mobile */
+  .w-64.h-64 {
+    width: 10.5rem !important;
+    height: 10.5rem !important;
+  }
+
+  .w-64.h-64 svg {
+    width: 5rem !important;
+    height: 5rem !important;
+  }
+
+  /* Responsive Filter Bar & Project Cards */
+  .ks-filter-bar {
+    width: 100% !important;
+    border-radius: 1rem !important;
+    padding: 0.45rem !important;
+    gap: 0.35rem !important;
+    margin-bottom: 1.75rem !important;
+  }
+
+  .ks-filter-btn {
+    padding: 0.48rem 0.9rem !important;
+    font-size: 0.78rem !important;
+    min-height: 36px !important;
+  }
+
+  .ks-client-banner {
+    padding: 1.15rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .ks-cta-pill {
+    width: 100% !important;
+    justify-content: center !important;
+    white-space: normal !important;
+    text-align: center !important;
+    min-height: 44px !important;
+  }
+
+  .ks-proj-body {
+    padding: 1.2rem !important;
+  }
+
+  .ks-proj-body h3.text-3xl {
+    font-size: 1.45rem !important;
+  }
+
+  .ks-meta-pill {
+    white-space: normal !important;
+    line-height: 1.35 !important;
+  }
+
+  .ks-how-box {
+    padding: 1rem !important;
+    margin: 1.15rem 0 !important;
+  }
+
+  .ks-step-card {
+    padding: 0.95rem !important;
+  }
+
+  .ks-matrix-panel {
+    padding: 1rem !important;
+  }
+
+  .ks-btn-primary,
+  .ks-btn-secondary {
+    min-height: 42px !important;
+    padding: 0.55rem 1.15rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* Convert Client Deliveries Matrix Table into clean stacked cards on mobile */
+  .ks-matrix-header-bar {
+    padding: 1rem !important;
+  }
+
+  .ks-matrix-title {
+    font-size: 1.02rem !important;
+  }
+
+  .ks-matrix-table-wrap {
+    overflow-x: visible !important;
+  }
+
+  .ks-matrix-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  .ks-matrix-table thead {
+    display: none !important;
+  }
+
+  .ks-matrix-table tbody {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .ks-matrix-table tbody tr {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.65rem !important;
+    padding: 1rem !important;
+    border-bottom: 1px solid rgba(0, 229, 229, 0.16) !important;
+  }
+
+  .ks-matrix-table tbody tr:last-child {
+    border-bottom: none !important;
+  }
+
+  .ks-matrix-table td {
+    display: block !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .ks-matrix-table td.ks-td-stack {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 0.35rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ks-is-home .grid.grid-cols-2.md\:grid-cols-4 a > div {
+    padding: 0.75rem 0.5rem !important;
+    min-height: 82px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #ks-floating-whatsapp {
+    bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
+    left: max(12px, env(safe-area-inset-left, 12px)) !important;
+    padding: 9px 13px !important;
+    min-height: 44px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* -------------------------------------------------------------
+ * 19. Enhanced Gradient SVG Badges & Continuous Scroll Flow UI
+ * ------------------------------------------------------------- */
+.ks-enhanced-svg {
+  filter: drop-shadow(0 0 8px rgba(0, 229, 229, 0.35));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+}
+
+.ks-card-icon-badge {
+  width: 48px !important;
+  height: 48px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(6, 21, 27, 0.72) !important;
+  border: 1px solid rgba(0, 229, 229, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.ks-badge-cyan { border-color: rgba(0, 229, 229, 0.38) !important; box-shadow: 0 0 18px rgba(0, 229, 229, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important; }
+.ks-badge-amber { border-color: rgba(250, 204, 21, 0.35) !important; box-shadow: 0 0 18px rgba(250, 204, 21, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important; }
+.ks-badge-violet { border-color: rgba(168, 85, 247, 0.38) !important; box-shadow: 0 0 18px rgba(168, 85, 247, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important; }
+.ks-badge-emerald { border-color: rgba(16, 185, 129, 0.38) !important; box-shadow: 0 0 18px rgba(16, 185, 129, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important; }
+
+.group:hover .ks-card-icon-badge {
+  transform: translateY(-2px) scale(1.06) !important;
+  border-color: rgba(0, 229, 229, 0.72) !important;
+  box-shadow: 0 0 24px rgba(0, 229, 229, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.group:hover .ks-enhanced-svg {
+  filter: drop-shadow(0 0 12px rgba(0, 229, 229, 0.65));
+}
+
+.ks-social-btn svg {
+  filter: drop-shadow(0 0 5px rgba(0, 229, 229, 0.35));
+}
+
+.ks-hero-flow-trigger {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  margin: 1.15rem auto 0 auto !important;
+  padding: 6px 14px !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  color: #cbd5e1 !important;
+  text-decoration: none !important;
+  transition: transform 0.25s ease, color 0.25s ease !important;
+}
+
+.ks-hero-flow-trigger:hover {
+  color: #00E5E5 !important;
+}
+
+.ks-flow-label {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: rgba(165, 243, 252, 0.78) !important;
+}
+
+.ks-flow-chevron-svg {
+  filter: drop-shadow(0 0 10px rgba(0, 229, 229, 0.45));
+  animation: ks-flow-bob 2.2s ease-in-out infinite;
+}
+
+.ks-chev-top {
+  animation: ks-chev-pulse 1.6s ease-in-out infinite;
+}
+
+.ks-chev-bot {
+  animation: ks-chev-pulse 1.6s ease-in-out infinite 0.25s;
+}
+
+@keyframes ks-flow-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes ks-chev-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
 }
 

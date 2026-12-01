@@ -433,21 +433,23 @@ sC=()=>{
   })
 },
 
-oC=()=>d.jsxs("div",{
-  className:"min-h-screen flex items-center justify-center relative overflow-hidden pt-16",
-  children:[
-    d.jsxs("div",{
-      className:"absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900",
-      children:[
-        d.jsx("div",{className:"absolute inset-0 bg-black/20"}),
-        d.jsx("div",{className:"absolute inset-0",children:[...Array(50)].map((e,t)=>d.jsx(M.div,{className:"absolute w-1 h-1 bg-blue-400 rounded-full",animate:{y:[0,-20,0],opacity:[.3,1,.3],scale:[1,1.2,1]},transition:{duration:2+Math.random()*2,repeat:1/0,delay:Math.random()*2},style:{left:`${Math.random()*100}%`,top:`${Math.random()*100}%`}},t))})
-      ]
-    }),
-    d.jsx("div",{
-      className:"relative z-10 text-center px-4 sm:px-6 lg:px-8",
-      children:d.jsxs("div",{
-        className:"max-w-4xl mx-auto",
+oC=()=>{
+  const nav=a1();
+  return d.jsxs("div",{
+    className:"min-h-screen flex items-center justify-center relative overflow-hidden pt-16",
+    children:[
+      d.jsxs("div",{
+        className:"absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900",
         children:[
+          d.jsx("div",{className:"absolute inset-0 bg-black/20"}),
+          d.jsx("div",{className:"absolute inset-0",children:[...Array(50)].map((e,t)=>d.jsx(M.div,{className:"absolute w-1 h-1 bg-blue-400 rounded-full",animate:{y:[0,-20,0],opacity:[.3,1,.3],scale:[1,1.2,1]},transition:{duration:2+Math.random()*2,repeat:1/0,delay:Math.random()*2},style:{left:`${Math.random()*100}%`,top:`${Math.random()*100}%`}},t))})
+        ]
+      }),
+      d.jsx("div",{
+        className:"relative z-10 text-center px-4 sm:px-6 lg:px-8",
+        children:d.jsxs("div",{
+          className:"max-w-4xl mx-auto",
+          children:[
           d.jsxs(M.h1,{
             className:"text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6",
             initial:{opacity:0,y:50},
@@ -522,10 +524,52 @@ oC=()=>d.jsxs("div",{
             animate:{opacity:1,y:0},
             transition:{duration:1,delay:1.5},
             children:[
-              {to:"/about",label:"About Me",icon:"👨‍💻"},
-              {to:"/skills",label:"Tech Skills",icon:"⚡"},
-              {to:"/projects",label:"Projects & Clients",icon:"🚀"},
-              {to:"/contact",label:"Contact",icon:"📧"}
+              {
+                to:"/about",
+                label:"About Me",
+                accent:"cyan",
+                icon:d.jsxs("svg",{width:30,height:30,viewBox:"0 0 24 24",fill:"none",className:"ks-enhanced-svg",children:[
+                  d.jsxs("defs",{children:[d.jsxs("linearGradient",{id:"ksGradCode",x1:"0%",y1:"0%",x2:"100%",y2:"100%",children:[d.jsx("stop",{offset:"0%",stopColor:"#ffffff"}),d.jsx("stop",{offset:"50%",stopColor:"#00E5E5"}),d.jsx("stop",{offset:"100%",stopColor:"#0284c7"})]})]}),
+                  d.jsx("rect",{x:2,y:3,width:20,height:18,rx:4,fill:"rgba(0,229,229,0.12)",stroke:"url(#ksGradCode)",strokeWidth:1.6}),
+                  d.jsx("polyline",{points:"9 9 6 12 9 15",stroke:"url(#ksGradCode)",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round"}),
+                  d.jsx("polyline",{points:"15 9 18 12 15 15",stroke:"url(#ksGradCode)",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round"}),
+                  d.jsx("line",{x1:13,y1:8,x2:11,y2:16,stroke:"#a5f3fc",strokeWidth:1.8,strokeLinecap:"round"})
+                ]})
+              },
+              {
+                to:"/skills",
+                label:"Tech Skills",
+                accent:"amber",
+                icon:d.jsxs("svg",{width:30,height:30,viewBox:"0 0 24 24",fill:"none",className:"ks-enhanced-svg",children:[
+                  d.jsxs("defs",{children:[d.jsxs("linearGradient",{id:"ksGradZap",x1:"0%",y1:"0%",x2:"100%",y2:"100%",children:[d.jsx("stop",{offset:"0%",stopColor:"#fef08a"}),d.jsx("stop",{offset:"55%",stopColor:"#facc15"}),d.jsx("stop",{offset:"100%",stopColor:"#f97316"})]})]}),
+                  d.jsx("circle",{cx:12,cy:12,r:10,fill:"rgba(250,204,21,0.1)",stroke:"rgba(250,204,21,0.35)",strokeWidth:1.2}),
+                  d.jsx("polygon",{points:"13 3 4 14 11.5 14 10.5 21 20 10 12.5 10 13 3",fill:"url(#ksGradZap)",fillOpacity:0.28,stroke:"url(#ksGradZap)",strokeWidth:1.8,strokeLinejoin:"round"})
+                ]})
+              },
+              {
+                to:"/projects",
+                label:"Projects & Clients",
+                accent:"violet",
+                icon:d.jsxs("svg",{width:30,height:30,viewBox:"0 0 24 24",fill:"none",className:"ks-enhanced-svg",children:[
+                  d.jsxs("defs",{children:[d.jsxs("linearGradient",{id:"ksGradRocket",x1:"0%",y1:"0%",x2:"100%",y2:"100%",children:[d.jsx("stop",{offset:"0%",stopColor:"#f0abfc"}),d.jsx("stop",{offset:"50%",stopColor:"#a855f7"}),d.jsx("stop",{offset:"100%",stopColor:"#00E5E5"})]})]}),
+                  d.jsx("path",{d:"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z",fill:"rgba(0,229,229,0.45)",stroke:"#00E5E5",strokeWidth:1.5}),
+                  d.jsx("path",{d:"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z",fill:"rgba(168,85,247,0.22)",stroke:"url(#ksGradRocket)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round"}),
+                  d.jsx("circle",{cx:15.5,cy:8.5,r:1.5,fill:"#00E5E5"}),
+                  d.jsx("path",{d:"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0",stroke:"#c084fc",strokeWidth:1.6,strokeLinecap:"round",strokeLinejoin:"round"}),
+                  d.jsx("path",{d:"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5",stroke:"#38bdf8",strokeWidth:1.6,strokeLinecap:"round",strokeLinejoin:"round"})
+                ]})
+              },
+              {
+                to:"/contact",
+                label:"Contact",
+                accent:"emerald",
+                icon:d.jsxs("svg",{width:30,height:30,viewBox:"0 0 24 24",fill:"none",className:"ks-enhanced-svg",children:[
+                  d.jsxs("defs",{children:[d.jsxs("linearGradient",{id:"ksGradMail",x1:"0%",y1:"0%",x2:"100%",y2:"100%",children:[d.jsx("stop",{offset:"0%",stopColor:"#6ee7b7"}),d.jsx("stop",{offset:"50%",stopColor:"#10b981"}),d.jsx("stop",{offset:"100%",stopColor:"#00E5E5"})]})]}),
+                  d.jsx("rect",{x:2,y:4,width:20,height:16,rx:3.5,fill:"rgba(16,185,129,0.16)",stroke:"url(#ksGradMail)",strokeWidth:1.8}),
+                  d.jsx("path",{d:"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7",stroke:"url(#ksGradMail)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round"}),
+                  d.jsx("circle",{cx:18.5,cy:6.5,r:2.2,fill:"#00E5E5"})
+                ]})
+              }
             ].map((e,t)=>d.jsx(fn,{
               to:e.to,
               children:d.jsxs(M.div,{
@@ -535,18 +579,45 @@ oC=()=>d.jsxs("div",{
                 animate:{opacity:1,y:0},
                 transition:{delay:1.5+t*.1},
                 children:[
-                  d.jsx("div",{className:"text-2xl mb-2 group-hover:scale-110 transition-transform duration-300",children:e.icon}),
+                  d.jsx("div",{className:`ks-card-icon-badge ks-badge-${e.accent} mb-2 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`,children:e.icon}),
                   d.jsx("p",{className:"text-gray-300 group-hover:text-white transition-colors duration-300",children:e.label})
                 ]
               })
             },e.to))
+          }),
+          d.jsxs(M.button,{
+            type:"button",
+            onClick:()=>nav("/about"),
+            className:"ks-hero-flow-trigger",
+            "aria-label":"Scroll or click to explore About Me",
+            initial:{opacity:0,y:12},
+            animate:{opacity:1,y:0},
+            transition:{duration:.8,delay:1.85},
+            whileHover:{scale:1.05,y:2},
+            whileTap:{scale:.96},
+            children:[
+              d.jsx("span",{className:"ks-flow-label",children:"Scroll to explore"}),
+              d.jsxs("svg",{
+                width:32,
+                height:32,
+                viewBox:"0 0 32 32",
+                fill:"none",
+                className:"ks-flow-chevron-svg",
+                children:[
+                  d.jsxs("defs",{children:[d.jsxs("linearGradient",{id:"ksGradFlow",x1:"0%",y1:"0%",x2:"0%",y2:"100%",children:[d.jsx("stop",{offset:"0%",stopColor:"#ffffff"}),d.jsx("stop",{offset:"100%",stopColor:"#00E5E5"})]})]}),
+                  d.jsx("circle",{cx:16,cy:16,r:14.5,fill:"rgba(0,229,229,0.08)",stroke:"rgba(0,229,229,0.42)",strokeWidth:1.2}),
+                  d.jsx("path",{d:"M11 11.5L16 16.5L21 11.5",stroke:"#a5f3fc",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round",className:"ks-chev-top"}),
+                  d.jsx("path",{d:"M11 16.5L16 21.5L21 16.5",stroke:"url(#ksGradFlow)",strokeWidth:2.2,strokeLinecap:"round",strokeLinejoin:"round",className:"ks-chev-bot"})
+                ]
+              })
+            ]
           })
         ]
       })
-    }),
-    d.jsx(M.div,{className:"absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/60",animate:{y:[0,10,0]},transition:{duration:2,repeat:1/0},children:d.jsx(ax,{size:32})})
+    })
   ]
-}),
+  })
+},
 
 aC=()=>{
   const e=[
@@ -564,10 +635,48 @@ aC=()=>{
     {icon:d.jsx(yd,{className:"w-8 h-8"}),name:"Peer Collaboration",description:"Sharing knowledge, reviewing code, and helping fellow developers"}
   ],
   n=[
-    {title:"Engineering Craft",description:"Writing clean, maintainable, well-structured software built to perform in production",icon:"💡"},
-    {title:"Business Impact",description:"Building client platforms focused on load speed, local SEO, and real lead conversion",icon:"📈"},
-    {title:"Privacy-First AI",description:"Designing smart client-side heuristics and local persistence without invasive tracking",icon:"🛡️"},
-    {title:"Continuous Growth",description:"Staying sharp across modern frameworks, systems design, and algorithmic problem solving",icon:"📚"}
+    {
+      title:"Engineering Craft",
+      description:"Writing clean, maintainable, well-structured software built to perform in production",
+      accent:"amber",
+      icon:d.jsxs("svg",{width:34,height:34,viewBox:"0 0 24 24",fill:"none",className:"ks-enhanced-svg",children:[
+        d.jsxs("defs",{children:[d.jsxs("linearGradient",{id:"ksValBulb",x1:"0%",y1:"0%",x2:"100%",y2:"100%",children:[d.jsx("stop",{offset:"0%",stopColor:"#fef08a"}),d.jsx("stop",{offset:"100%",stopColor:"#f59e0b"})]})]}),
+        d.jsx("path",{d:"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5",fill:"rgba(250,204,21,0.22)",stroke:"url(#ksValBulb)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round"}),
+        d.jsx("path",{d:"M9 18h6",stroke:"#facc15",strokeWidth:2,strokeLinecap:"round"}),
+        d.jsx("path",{d:"M10 22h4",stroke:"#f59e0b",strokeWidth:2,strokeLinecap:"round"})
+      ]})
+    },
+    {
+      title:"Business Impact",
+      description:"Building client platforms focused on load speed, local SEO, and real lead conversion",
+      accent:"emerald",
+      icon:d.jsxs("svg",{width:34,height:34,viewBox:"0 0 24 24",fill:"none",className:"ks-enhanced-svg",children:[
+        d.jsxs("defs",{children:[d.jsxs("linearGradient",{id:"ksValTrend",x1:"0%",y1:"100%",x2:"100%",y2:"0%",children:[d.jsx("stop",{offset:"0%",stopColor:"#10b981"}),d.jsx("stop",{offset:"100%",stopColor:"#00E5E5"})]})]}),
+        d.jsx("path",{d:"M2 18L8.5 11.5L13.5 16L22 7V19H2V18Z",fill:"rgba(16,185,129,0.18)"}),
+        d.jsx("polyline",{points:"22 7 13.5 15.5 8.5 10.5 2 17",stroke:"url(#ksValTrend)",strokeWidth:2.2,strokeLinecap:"round",strokeLinejoin:"round"}),
+        d.jsx("polyline",{points:"16 7 22 7 22 13",stroke:"#00E5E5",strokeWidth:2.2,strokeLinecap:"round",strokeLinejoin:"round"})
+      ]})
+    },
+    {
+      title:"Privacy-First AI",
+      description:"Designing smart client-side heuristics and local persistence without invasive tracking",
+      accent:"cyan",
+      icon:d.jsxs("svg",{width:34,height:34,viewBox:"0 0 24 24",fill:"none",className:"ks-enhanced-svg",children:[
+        d.jsxs("defs",{children:[d.jsxs("linearGradient",{id:"ksValShield",x1:"0%",y1:"0%",x2:"100%",y2:"100%",children:[d.jsx("stop",{offset:"0%",stopColor:"#a5f3fc"}),d.jsx("stop",{offset:"55%",stopColor:"#00E5E5"}),d.jsx("stop",{offset:"100%",stopColor:"#0284c7"})]})]}),
+        d.jsx("path",{d:"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",fill:"rgba(0,229,229,0.16)",stroke:"url(#ksValShield)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round"}),
+        d.jsx("path",{d:"m9 12 2 2 4-4",stroke:"#ffffff",strokeWidth:2.2,strokeLinecap:"round",strokeLinejoin:"round"})
+      ]})
+    },
+    {
+      title:"Continuous Growth",
+      description:"Staying sharp across modern frameworks, systems design, and algorithmic problem solving",
+      accent:"violet",
+      icon:d.jsxs("svg",{width:34,height:34,viewBox:"0 0 24 24",fill:"none",className:"ks-enhanced-svg",children:[
+        d.jsxs("defs",{children:[d.jsxs("linearGradient",{id:"ksValBook",x1:"0%",y1:"0%",x2:"100%",y2:"100%",children:[d.jsx("stop",{offset:"0%",stopColor:"#e879f9"}),d.jsx("stop",{offset:"100%",stopColor:"#38bdf8"})]})]}),
+        d.jsx("path",{d:"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z",fill:"rgba(192,132,252,0.18)",stroke:"url(#ksValBook)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round"}),
+        d.jsx("path",{d:"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z",fill:"rgba(56,189,248,0.18)",stroke:"url(#ksValBook)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round"})
+      ]})
+    }
   ];
   return d.jsx("div",{
     className:"min-h-screen bg-slate-900 pt-20",
@@ -586,7 +695,7 @@ aC=()=>{
               d.jsx("div",{children:d.jsx(M.div,{className:"w-64 h-64 mx-auto bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center shadow-2xl",whileHover:{scale:1.05,rotate:5},transition:{duration:.3},children:d.jsx(_s,{className:"w-32 h-32 text-white"})})}),
               d.jsxs("div",{
                 children:[
-                  d.jsx("h2",{className:"text-3xl font-bold text-white mb-6",children:"Hello, I'm Khandeshwar! 👋"}),
+                  d.jsxs("h2",{className:"text-3xl font-bold text-white mb-6",children:["Hello, I'm Khandeshwar! ",d.jsxs("svg",{width:26,height:26,viewBox:"0 0 24 24",fill:"none",stroke:"#00E5E5",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round",className:"inline-block ml-1",style:{verticalAlign:"-0.15em"},children:[d.jsx("path",{d:"m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"})]})]}),
                   d.jsx("p",{className:"text-gray-300 text-lg leading-relaxed mb-6",children:"I'm a professional AI System Developer, Full-Stack Software Engineer, and Website Developer based in Vasai, Maharashtra, crafting high-performance digital platforms and autonomous systems."}),
                   d.jsx("p",{className:"text-gray-300 text-lg leading-relaxed mb-6",children:"I specialize in turning complex ideas into fast, reliable products — from building ScrollGuard, a privacy-first AI wellbeing Chrome extension with real-time behavioral heuristics, to delivering high-converting commercial web platforms for clients like Balaji Earthmovers, Balaji Farm Stay, and Riverside Farm."}),
                   d.jsx("p",{className:"text-gray-300 text-lg leading-relaxed mb-6",children:"Across C++, Python, TypeScript, and React, I focus on clean architecture, sub-second page performance, and measurable real-world impact. You can explore all my code and verified contributions on GitHub (@khandeshwar51)."}),
@@ -604,7 +713,7 @@ aC=()=>{
         }),
         d.jsx("div",{className:"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12",children:e.map((r,i)=>d.jsxs(M.div,{className:"bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-blue-400/50 transition-all duration-300 text-center",initial:{opacity:0,y:20},animate:{opacity:1,y:0},transition:{duration:.5,delay:i*.1},whileHover:{scale:1.05,y:-5},children:[d.jsx(M.div,{className:"p-3 rounded-lg mx-auto mb-4 w-fit text-white",style:{background:r.color},whileHover:{rotate:10},children:r.icon}),d.jsx("h3",{className:"text-white font-semibold mb-2",children:r.title}),d.jsx("p",{className:"text-gray-400",children:r.value})]},i))}),
         d.jsxs(M.div,{className:"mb-12",initial:{opacity:0,y:30},animate:{opacity:1,y:0},transition:{duration:.8,delay:.4},children:[d.jsx("h2",{className:"text-3xl font-bold text-white text-center mb-8",children:"What Drives Me"}),d.jsx("div",{className:"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6",children:t.map((r,i)=>d.jsxs(M.div,{className:"bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-purple-400/50 transition-all duration-300 group",initial:{opacity:0,scale:.9},animate:{opacity:1,scale:1},transition:{duration:.5,delay:i*.1},whileHover:{scale:1.02,y:-3},children:[d.jsx(M.div,{className:"text-purple-400 mb-4 group-hover:scale-110 transition-transform duration-300",whileHover:{rotate:15},children:r.icon}),d.jsx("h3",{className:"text-white font-semibold mb-2",children:r.name}),d.jsx("p",{className:"text-gray-400 text-sm",children:r.description})]},i))})]}),
-        d.jsxs(M.div,{className:"mb-12",initial:{opacity:0,y:30},animate:{opacity:1,y:0},transition:{duration:.8,delay:.6},children:[d.jsx("h2",{className:"text-3xl font-bold text-white text-center mb-8",children:"Engineering Values"}),d.jsx("div",{className:"grid grid-cols-1 md:grid-cols-2 gap-6",children:n.map((r,i)=>d.jsx(M.div,{className:"bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-green-400/50 transition-all duration-300",initial:{opacity:0,x:i%2===0?-30:30},animate:{opacity:1,x:0},transition:{duration:.5,delay:i*.1},whileHover:{scale:1.02},children:d.jsxs("div",{className:"flex items-start",children:[d.jsx("div",{className:"text-4xl mr-4",children:r.icon}),d.jsxs("div",{children:[d.jsx("h3",{className:"text-white font-semibold mb-2 text-xl",children:r.title}),d.jsx("p",{className:"text-gray-400",children:r.description})]})]})},i))})]}),
+        d.jsxs(M.div,{className:"mb-12",initial:{opacity:0,y:30},animate:{opacity:1,y:0},transition:{duration:.8,delay:.6},children:[d.jsx("h2",{className:"text-3xl font-bold text-white text-center mb-8",children:"Engineering Values"}),d.jsx("div",{className:"grid grid-cols-1 md:grid-cols-2 gap-6",children:n.map((r,i)=>d.jsx(M.div,{className:"bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-green-400/50 transition-all duration-300",initial:{opacity:0,x:i%2===0?-30:30},animate:{opacity:1,x:0},transition:{duration:.5,delay:i*.1},whileHover:{scale:1.02},children:d.jsxs("div",{className:"flex items-start",children:[d.jsx("div",{className:`ks-card-icon-badge ks-badge-${r.accent} flex-shrink-0`,style:{marginLeft:0,marginRight:"1rem"},children:r.icon}),d.jsxs("div",{children:[d.jsx("h3",{className:"text-white font-semibold mb-2 text-xl",children:r.title}),d.jsx("p",{className:"text-gray-400",children:r.description})]})]})},i))})]}),
         d.jsxs(M.div,{className:"text-center mt-12",initial:{opacity:0,y:30},animate:{opacity:1,y:0},transition:{duration:.8,delay:.8},children:[d.jsx("blockquote",{className:"text-2xl font-light text-gray-300 italic mb-4",children:'"Code is like humor. When you have to explain it, it\x27s bad."'}),d.jsx("p",{className:"text-gray-500",children:"- Cory House"})]})
       ]
     })
@@ -625,9 +734,9 @@ lC=()=>{
         d.jsxs(M.div,{className:"text-center mb-16",initial:{opacity:0,y:30},animate:{opacity:1,y:0},transition:{duration:.8},children:[d.jsx("h1",{className:"text-5xl font-bold text-white mb-4",children:"Education Journey"}),d.jsx("p",{className:"text-xl text-gray-300",children:"Academic Path & Engineering Milestones"}),d.jsx("div",{className:"w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mt-6 rounded-full"})]}),
         d.jsxs("div",{className:"relative",children:[
           d.jsx("div",{className:"absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-400 to-purple-400 rounded-full hidden lg:block"}),
-          d.jsx("div",{className:"space-y-16",children:e.map((t,n)=>d.jsxs(M.div,{className:`flex items-center ${n%2===0?"lg:flex-row":"lg:flex-row-reverse"}`,initial:{opacity:0,x:n%2===0?-50:50},animate:{opacity:1,x:0},transition:{duration:.8,delay:n*.2},children:[
-            d.jsx("div",{className:`flex-1 ${n%2===0?"lg:pr-12":"lg:pl-12"}`,children:d.jsxs(M.div,{className:"bg-slate-800/50 backdrop-blur-sm rounded-xl p-8 border border-slate-700/50 hover:border-blue-400/50 transition-all duration-300 shadow-lg hover:shadow-2xl",whileHover:{scale:1.02,y:-5},children:[
-              d.jsxs("div",{className:"flex items-center justify-between mb-6",children:[d.jsxs("div",{className:`inline-flex items-center px-4 py-2 rounded-full text-sm font-medium ${t.status==="Current"?"bg-green-400/20 text-green-400":"bg-blue-400/20 text-blue-400"}`,children:[d.jsx(md,{className:"mr-2",size:16}),t.status]}),d.jsxs("div",{className:"flex items-center text-gray-400 text-sm",children:[d.jsx(ox,{className:"mr-1",size:16}),t.year]})]}),
+          d.jsx("div",{className:"space-y-16",children:e.map((t,n)=>d.jsxs(M.div,{className:`flex flex-col ${n%2===0?"lg:flex-row":"lg:flex-row-reverse"} items-stretch lg:items-center`,initial:{opacity:0,x:n%2===0?-50:50},animate:{opacity:1,x:0},transition:{duration:.8,delay:n*.2},children:[
+            d.jsx("div",{className:`w-full lg:flex-1 ${n%2===0?"lg:pr-12":"lg:pl-12"}`,children:d.jsxs(M.div,{className:"bg-slate-800/50 backdrop-blur-sm rounded-xl p-8 border border-slate-700/50 hover:border-blue-400/50 transition-all duration-300 shadow-lg hover:shadow-2xl",whileHover:{scale:1.02,y:-5},children:[
+              d.jsxs("div",{className:"flex flex-wrap items-center justify-between gap-2 mb-6",children:[d.jsxs("div",{className:`inline-flex items-center px-4 py-2 rounded-full text-sm font-medium ${t.status==="Current"?"bg-green-400/20 text-green-400":"bg-blue-400/20 text-blue-400"}`,children:[d.jsx(md,{className:"mr-2",size:16}),t.status]}),d.jsxs("div",{className:"flex items-center text-gray-400 text-sm",children:[d.jsx(ox,{className:"mr-1",size:16}),t.year]})]}),
               d.jsx("h3",{className:"text-2xl font-bold text-white mb-2",children:t.degree}),
               d.jsx("p",{className:"text-blue-400 font-semibold mb-4 text-lg",children:t.institution}),
               d.jsxs("div",{className:"flex items-center mb-4 text-gray-300",children:[d.jsx(gm,{className:"mr-2",size:16}),t.location]}),
@@ -638,7 +747,7 @@ lC=()=>{
               ]})
             ]})}),
             d.jsx(M.div,{className:"hidden lg:flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full border-4 border-slate-900 shadow-lg z-10",whileHover:{scale:1.1},animate:{boxShadow:["0 0 20px rgba(59, 130, 246, 0.3)","0 0 30px rgba(147, 51, 234, 0.5)","0 0 20px rgba(59, 130, 246, 0.3)"]},transition:{duration:2,repeat:1/0},children:d.jsx(hm,{className:"text-white",size:24})}),
-            d.jsx("div",{className:"flex-1"})
+            d.jsx("div",{className:"hidden lg:block flex-1"})
           ]},n))})
         ]}),
         d.jsxs(M.div,{className:"mt-20 text-center",initial:{opacity:0,y:30},animate:{opacity:1,y:0},transition:{duration:.8,delay:.6},children:[d.jsx("h2",{className:"text-3xl font-bold text-white mb-6",children:"Engineering Roadmap"}),d.jsx("div",{className:"bg-slate-800/50 backdrop-blur-sm rounded-xl p-8 border border-slate-700/50 max-w-4xl mx-auto",children:d.jsx("p",{className:"text-gray-300 text-lg leading-relaxed",children:"Alongside completing my B.Sc. Computer Science degree with distinction, I am focused on deepening my expertise in AI software systems, scalable full-stack architectures, and open-source engineering — shipping products that solve real human and business problems."})})]})
@@ -1155,7 +1264,7 @@ cC=()=>{
           transition:{duration:.8,delay:.4},
           children:[
             d.jsx("h2",{className:"text-3xl font-bold text-white text-center mb-12",children:"Upcoming Builds"}),
-            d.jsx("div",{className:"grid grid-cols-1 md:grid-cols-3 gap-6",children:t.map((n,r)=>d.jsxs(M.div,{className:"bg-slate-800/30 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-blue-400/50 transition-all duration-300",initial:{opacity:0,scale:.9},animate:{opacity:1,scale:1},transition:{duration:.5,delay:r*.1},whileHover:{scale:1.02,y:-5},children:[d.jsxs("div",{className:"flex items-center justify-between mb-4",children:[d.jsx("h3",{className:"text-xl font-bold text-white",children:n.title}),d.jsx("span",{className:`px-3 py-1 rounded-full text-xs font-medium ${n.status==="In Development"?"bg-green-400/20 text-green-400":n.status==="Planning"?"bg-yellow-400/20 text-yellow-400":"bg-gray-400/20 text-gray-400"}`,children:n.status})]}),d.jsx("p",{className:"text-gray-400 mb-4",children:n.description}),d.jsx("div",{className:"flex flex-wrap gap-2",children:n.techStack.map((i,s)=>d.jsx("span",{className:"ks-skill-chip",children:i},s))})]},r))})
+            d.jsx("div",{className:"grid grid-cols-1 md:grid-cols-3 gap-6",children:t.map((n,r)=>d.jsxs(M.div,{className:"bg-slate-800/30 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-blue-400/50 transition-all duration-300 overflow-hidden",initial:{opacity:0,scale:.9},animate:{opacity:1,scale:1},transition:{duration:.5,delay:r*.1},whileHover:{scale:1.02,y:-5},children:[d.jsxs("div",{className:"flex flex-wrap items-start justify-between gap-2.5 mb-4",children:[d.jsx("h3",{className:"text-xl font-bold text-white leading-snug min-w-0 flex-1",children:n.title}),d.jsx("span",{className:`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap flex-shrink-0 border ${n.status==="In Development"?"bg-green-400/15 text-green-400 border-green-400/30":n.status==="Planning"?"bg-yellow-400/15 text-yellow-400 border-yellow-400/30":"bg-gray-400/15 text-gray-300 border-gray-400/30"}`,children:n.status})]}),d.jsx("p",{className:"text-gray-400 mb-4",children:n.description}),d.jsx("div",{className:"flex flex-wrap gap-2",children:n.techStack.map((i,s)=>d.jsx("span",{className:"ks-skill-chip",children:i},s))})]},r))})
           ]
         })
       ]
@@ -1201,7 +1310,7 @@ dC=()=>{
           children:[
             d.jsxs(M.div,{className:"lg:col-span-1 space-y-8",initial:{opacity:0,x:-30},animate:{opacity:1,x:0},transition:{duration:.8,delay:.2},children:[
               d.jsxs("div",{children:[d.jsx("h2",{className:"text-3xl font-bold text-white mb-6",children:"Contact Information"}),d.jsx("p",{className:"text-gray-300 mb-8 leading-relaxed",children:"Open to client web projects, full-stack collaborations, AI software ideas, and developer roles. Feel free to reach out!"})]}),
-              d.jsx("div",{className:"space-y-6",children:o.map((l,u)=>d.jsx(M.div,{className:"group cursor-pointer",initial:{opacity:0,y:20},animate:{opacity:1,y:0},transition:{duration:.5,delay:u*.1},whileHover:{scale:1.02},children:d.jsxs("a",{href:l.link,className:"flex items-center p-4 bg-slate-800/50 backdrop-blur-sm rounded-xl border border-slate-700/50 hover:border-blue-400/50 transition-all duration-300",children:[d.jsx(M.div,{className:"p-3 rounded-lg mr-4 shadow-lg text-white",style:{background:l.color},whileHover:{scale:1.1,rotate:5},children:l.icon}),d.jsxs("div",{children:[d.jsx("h4",{className:"text-white font-semibold",children:l.title}),d.jsx("p",{className:"text-gray-300 group-hover:text-blue-400 transition-colors duration-300",children:l.value})]})]})},u))}),
+              d.jsx("div",{className:"space-y-6",children:o.map((l,u)=>d.jsx(M.div,{className:"group cursor-pointer",initial:{opacity:0,y:20},animate:{opacity:1,y:0},transition:{duration:.5,delay:u*.1},whileHover:{scale:1.02},children:d.jsxs("a",{href:l.link,className:"flex items-center p-4 bg-slate-800/50 backdrop-blur-sm rounded-xl border border-slate-700/50 hover:border-blue-400/50 transition-all duration-300 overflow-hidden",children:[d.jsx(M.div,{className:"p-3 rounded-lg mr-4 shadow-lg text-white flex-shrink-0",style:{background:l.color},whileHover:{scale:1.1,rotate:5},children:l.icon}),d.jsxs("div",{className:"flex-1 min-w-0",style:{minWidth:0},children:[d.jsx("h4",{className:"text-white font-semibold",children:l.title}),d.jsx("p",{className:"text-gray-300 group-hover:text-blue-400 transition-colors duration-300 text-sm sm:text-base",style:{overflowWrap:"anywhere",wordBreak:"break-word"},children:l.value})]})]})},u))}),
               d.jsxs("div",{children:[d.jsx("h3",{className:"text-white font-semibold mb-6",children:"Connect With Me"}),d.jsx("div",{className:"flex space-x-4",children:a.map((l,u)=>d.jsx(M.a,{href:l.url,target:"_blank",rel:"noopener noreferrer",title:l.name,className:`bg-slate-800 p-4 rounded-xl ${l.color} transition-all duration-300 shadow-lg hover:shadow-xl text-white`,whileHover:{scale:1.1,y:-2},whileTap:{scale:.95},initial:{opacity:0,scale:.8},animate:{opacity:1,scale:1},transition:{duration:.5,delay:u*.1},children:l.icon},u))})]}),
               d.jsxs(M.div,{className:"bg-gradient-to-r from-green-500/10 to-emerald-500/10 backdrop-blur-sm rounded-xl p-6 border border-green-400/20",initial:{opacity:0,scale:.9},animate:{opacity:1,scale:1},transition:{duration:.8,delay:.6},children:[d.jsxs("div",{className:"flex items-center mb-3",children:[d.jsx("div",{className:"w-3 h-3 bg-green-400 rounded-full mr-3 animate-pulse"}),d.jsx("h4",{className:"text-green-400 font-semibold",children:"Currently Available"})]}),d.jsx("p",{className:"text-gray-300 text-sm",children:"Open to new opportunities, client websites, and engineering collaborations. Let's build something impactful!"})]})
             ]}),
@@ -1255,6 +1364,130 @@ dC=()=>{
   })
 };
 
+const KS_FLOW_ROUTES=[
+  {path:"/",label:"Home"},
+  {path:"/about",label:"About Me"},
+  {path:"/education",label:"Education Journey"},
+  {path:"/skills",label:"Tech Skills"},
+  {path:"/projects",label:"Projects & Client Work"},
+  {path:"/contact",label:"Get In Touch"}
+];
+
+function KSContinuousFlow(){
+  const loc=Yt();
+  const nav=a1();
+  const accRef=S.useRef({dir:0,val:0,cooldownUntil:0,decayTimer:null,touchY:null});
+  const idx=KS_FLOW_ROUTES.findIndex(r=>r.path===loc.pathname);
+  const currIdx=idx===-1?0:idx;
+  const nextRoute=currIdx<KS_FLOW_ROUTES.length-1?KS_FLOW_ROUTES[currIdx+1]:null;
+  const prevRoute=currIdx>0?KS_FLOW_ROUTES[currIdx-1]:null;
+
+  const triggerNav=S.useCallback((targetPath)=>{
+    accRef.current.cooldownUntil=Date.now()+900;
+    accRef.current.val=0;
+    accRef.current.dir=0;
+    nav(targetPath);
+  },[nav]);
+
+  S.useEffect(()=>{
+    accRef.current.cooldownUntil=Date.now()+750;
+    accRef.current.val=0;
+    accRef.current.dir=0;
+  },[loc.pathname]);
+
+  S.useEffect(()=>{
+    const isBlockedTarget=el=>!el||!!el.closest("#ks-agent-root,input,textarea,select,[contenteditable='true'],.ks-matrix-table-wrap");
+    const isHome=loc.pathname==="/";
+
+    const resetDecay=()=>{
+      if(accRef.current.decayTimer)clearTimeout(accRef.current.decayTimer);
+      accRef.current.decayTimer=setTimeout(()=>{
+        accRef.current.val=0;
+        accRef.current.dir=0;
+      },220);
+    };
+
+    const pushProgress=(dir,amount)=>{
+      if(Date.now()<accRef.current.cooldownUntil)return;
+      const target=dir===1?nextRoute:prevRoute;
+      if(!target)return;
+      const threshold=dir===1?(isHome?70:120):170;
+      if(accRef.current.dir!==dir){
+        accRef.current.dir=dir;
+        accRef.current.val=0;
+      }
+      accRef.current.val+=amount;
+      resetDecay();
+      if(accRef.current.val>=threshold){
+        triggerNav(target.path);
+      }
+    };
+
+    const onWheel=e=>{
+      if(isBlockedTarget(e.target))return;
+      const scrollTop=window.pageYOffset||document.documentElement.scrollTop||0;
+      const atBottom=window.innerHeight+scrollTop>=document.documentElement.scrollHeight-10;
+      const atTop=scrollTop<=2;
+      if(e.deltaY>0&&(isHome||atBottom)){
+        pushProgress(1,Math.min(70,Math.abs(e.deltaY)));
+      }else if(e.deltaY<0&&!isHome&&atTop){
+        pushProgress(-1,Math.min(70,Math.abs(e.deltaY)));
+      }
+    };
+
+    const onTouchStart=e=>{
+      if(isBlockedTarget(e.target)||!e.touches||e.touches.length!==1){
+        accRef.current.touchY=null;
+        return;
+      }
+      accRef.current.touchY=e.touches[0].clientY;
+    };
+
+    const onTouchMove=e=>{
+      if(accRef.current.touchY===null||!e.touches||e.touches.length!==1)return;
+      const dy=accRef.current.touchY-e.touches[0].clientY;
+      const scrollTop=window.pageYOffset||document.documentElement.scrollTop||0;
+      const atBottom=window.innerHeight+scrollTop>=document.documentElement.scrollHeight-14;
+      const atTop=scrollTop<=2;
+      if(dy>14&&(isHome||atBottom)){
+        pushProgress(1,Math.min(55,dy*0.8));
+        accRef.current.touchY=e.touches[0].clientY;
+      }else if(dy<-18&&!isHome&&atTop){
+        pushProgress(-1,Math.min(55,Math.abs(dy)*0.7));
+        accRef.current.touchY=e.touches[0].clientY;
+      }
+    };
+
+    const onKeyDown=e=>{
+      if(isBlockedTarget(e.target))return;
+      const scrollTop=window.pageYOffset||document.documentElement.scrollTop||0;
+      const atBottom=window.innerHeight+scrollTop>=document.documentElement.scrollHeight-10;
+      if((e.key==="PageDown"||e.key==="ArrowDown")&&(isHome||atBottom)&&nextRoute){
+        if(isHome){
+          e.preventDefault();
+          triggerNav("/about");
+        }else{
+          pushProgress(1,90);
+        }
+      }
+    };
+
+    window.addEventListener("wheel",onWheel,{passive:true});
+    window.addEventListener("touchstart",onTouchStart,{passive:true});
+    window.addEventListener("touchmove",onTouchMove,{passive:true});
+    window.addEventListener("keydown",onKeyDown);
+    return()=>{
+      window.removeEventListener("wheel",onWheel);
+      window.removeEventListener("touchstart",onTouchStart);
+      window.removeEventListener("touchmove",onTouchMove);
+      window.removeEventListener("keydown",onKeyDown);
+      if(accRef.current.decayTimer)clearTimeout(accRef.current.decayTimer);
+    };
+  },[loc.pathname,nextRoute,prevRoute,triggerNav]);
+
+  return null;
+}
+
 function fC(){
   return d.jsx(G1,{
     children:d.jsxs("div",{
@@ -1271,6 +1504,7 @@ function fC(){
             d.jsx(nn,{path:"/contact",element:d.jsx(dC,{})})
           ]
         }),
+        d.jsx(KSContinuousFlow,{}),
         d.jsx(sC,{}),
         d.jsx("footer",{
           className:"bg-slate-900 border-t border-slate-800 py-8",

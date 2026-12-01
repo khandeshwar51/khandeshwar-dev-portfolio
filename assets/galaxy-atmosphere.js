@@ -116,8 +116,8 @@
       '      <li class="ks-file-item ks-indent-1"><span class="ks-folder-icon">▾</span> components</li>',
       '      <li class="ks-file-item ks-indent-1"><span class="ks-folder-icon">▾</span> pages</li>',
       '      <li class="ks-file-item ks-indent-1"><span class="ks-folder-icon">▾</span> utils</li>',
-      '      <li class="ks-file-item ks-indent-2 ks-active-file"><span class="ks-react-icon">⚛</span> App.tsx</li>',
-      '      <li class="ks-file-item ks-indent-2"><span class="ks-react-icon">⚛</span> index.tsx</li>',
+      '      <li class="ks-file-item ks-indent-2 ks-active-file"><span class="ks-react-icon"><svg width="12" height="12" viewBox="0 0 100 100" fill="none" style="display:inline-block;vertical-align:-1px"><ellipse cx="50" cy="50" rx="42" ry="16" stroke="#00E5E5" stroke-width="6"/><ellipse cx="50" cy="50" rx="42" ry="16" stroke="#00E5E5" stroke-width="6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="42" ry="16" stroke="#00E5E5" stroke-width="6" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="9" fill="#00CFFF"/></svg></span> App.tsx</li>',
+      '      <li class="ks-file-item ks-indent-2"><span class="ks-react-icon"><svg width="12" height="12" viewBox="0 0 100 100" fill="none" style="display:inline-block;vertical-align:-1px"><ellipse cx="50" cy="50" rx="42" ry="16" stroke="#00E5E5" stroke-width="6"/><ellipse cx="50" cy="50" rx="42" ry="16" stroke="#00E5E5" stroke-width="6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="42" ry="16" stroke="#00E5E5" stroke-width="6" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="9" fill="#00CFFF"/></svg></span> index.tsx</li>',
       '    </ul>',
       '  </div>',
       '  <!-- Floating React Atom Symbol -->',
@@ -151,7 +151,7 @@
       '        <span class="ks-dot ks-dot-green"></span>',
       '      </div>',
       '      <span class="ks-tab-pill">',
-      '        <span style="color:#00E5E5;">⚛</span> App.tsx',
+      '        <svg width="12" height="12" viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="50" rx="42" ry="16" stroke="#00E5E5" stroke-width="6"/><ellipse cx="50" cy="50" rx="42" ry="16" stroke="#00E5E5" stroke-width="6" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="42" ry="16" stroke="#00E5E5" stroke-width="6" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="9" fill="#00CFFF"/></svg> App.tsx',
       '      </span>',
       '    </div>',
       '    <pre class="ks-code-body">',
@@ -415,7 +415,7 @@
       '        <!-- 1. Balaji Earthmovers -->',
       '        <tr>',
       '          <td class="ks-td-project">',
-      '            <div class="ks-proj-name-row"><span class="ks-proj-icon">🚜</span><span class="ks-proj-name">Balaji Earthmovers</span></div>',
+      '            <div class="ks-proj-name-row"><span class="ks-proj-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/><path d="M14 17h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span><span class="ks-proj-name">Balaji Earthmovers</span></div>',
       '            <div class="ks-td-actions">',
       '              <a href="https://balajiearthmoversmumbai.com" target="_blank" rel="noopener noreferrer" class="ks-action-live orange">',
       '                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>',
@@ -434,7 +434,7 @@
       '        <!-- 2. Balaji Farm Stay -->',
       '        <tr>',
       '          <td class="ks-td-project">',
-      '            <div class="ks-proj-name-row"><span class="ks-proj-icon">🏡</span><span class="ks-proj-name">Balaji Farm Stay</span></div>',
+      '            <div class="ks-proj-name-row"><span class="ks-proj-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg></span><span class="ks-proj-name">Balaji Farm Stay</span></div>',
       '            <div class="ks-td-actions">',
       '              <a href="https://pratik1258m.github.io/Balajifarm/" target="_blank" rel="noopener noreferrer" class="ks-action-live green">',
       '                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
@@ -453,7 +453,7 @@
       '        <!-- 3. Riverside Farm -->',
       '        <tr>',
       '          <td class="ks-td-project">',
-      '            <div class="ks-proj-name-row"><span class="ks-proj-icon">🌿</span><span class="ks-proj-name">Riverside Farm</span></div>',
+      '            <div class="ks-proj-name-row"><span class="ks-proj-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span class="ks-proj-name">Riverside Farm</span></div>',
       '            <div class="ks-td-actions">',
       '              <a href="https://pratik1258m.github.io/Riverside/" target="_blank" rel="noopener noreferrer" class="ks-action-live blue">',
       '                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
@@ -472,7 +472,7 @@
       '        <!-- 4. Yamuna Enterprises -->',
       '        <tr>',
       '          <td class="ks-td-project">',
-      '            <div class="ks-proj-name-row"><span class="ks-proj-icon">⚙️</span><span class="ks-proj-name">Yamuna Enterprises</span></div>',
+      '            <div class="ks-proj-name-row"><span class="ks-proj-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="ks-proj-name">Yamuna Enterprises</span></div>',
       '            <div class="ks-td-actions">',
       '              <a href="https://github.com/pratik1258m/Yamuna_Enterprises" target="_blank" rel="noopener noreferrer" class="ks-action-repo">',
       '                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>',
@@ -487,7 +487,7 @@
       '        <!-- 5. VidScript Web -->',
       '        <tr>',
       '          <td class="ks-td-project">',
-      '            <div class="ks-proj-name-row"><span class="ks-proj-icon">📄</span><span class="ks-proj-name">VidScript Web</span></div>',
+      '            <div class="ks-proj-name-row"><span class="ks-proj-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="ks-proj-name">VidScript Web</span></div>',
       '            <div class="ks-td-actions">',
       '              <span class="ks-action-private">',
       '                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>',
@@ -502,7 +502,7 @@
       '        <!-- 6. Real Estate Intelligence -->',
       '        <tr>',
       '          <td class="ks-td-project">',
-      '            <div class="ks-proj-name-row"><span class="ks-proj-icon">🏢</span><span class="ks-proj-name">Real Estate Intelligence</span></div>',
+      '            <div class="ks-proj-name-row"><span class="ks-proj-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span class="ks-proj-name">Real Estate Intelligence</span></div>',
       '            <div class="ks-td-actions">',
       '              <span class="ks-action-private">',
       '                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>',
@@ -954,9 +954,27 @@
   }
 
   // Initialization
+  function initSeoNavToggle() {
+    var menuBtn = document.getElementById('ks-seo-menu-btn');
+    var seoNav = document.getElementById('ks-seo-nav');
+    if (!menuBtn || !seoNav || menuBtn.getAttribute('data-ks-bound')) return;
+    menuBtn.setAttribute('data-ks-bound', 'true');
+    menuBtn.addEventListener('click', function () {
+      var isOpen = seoNav.classList.toggle('ks-seo-nav-open');
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (seoNav.classList.contains('ks-seo-nav-open') && !seoNav.contains(e.target) && !menuBtn.contains(e.target)) {
+        seoNav.classList.remove('ks-seo-nav-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   function init() {
     mountAtmosphere();
     mountWhatsAppCTA();
+    initSeoNavToggle();
     syncProgrammerPanels();
 
     var checks = 0;

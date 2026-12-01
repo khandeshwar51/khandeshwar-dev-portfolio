@@ -39,7 +39,7 @@
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Neumorphic Snake Arcade Game",https://synthetic-reformed-octagon.ngrok-free.dev/
+      "name": "Neumorphic Snake Arcade Game",
       "url": "https://khandeshwarportfolio.netlify.app/projects/snakegame.html",
       "applicationCategory": "GameApplication",
       "gamePlatform": "Web Browser (HTML5 Canvas)",
@@ -55,8 +55,11 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100dvh;
+            height: auto;
             margin: 0;
+            padding: 16px;
+            box-sizing: border-box;
             background-color: #f0f0f0;
             font-family: Arial, sans-serif;
         }
@@ -65,7 +68,8 @@
             text-align: center;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
+            gap: 24px;
             max-width: 100%;
             flex-wrap: wrap;
         }
@@ -75,6 +79,16 @@
             border-radius: 5px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             margin: 0 auto;
+            width: min(300px, calc(100vw - 36px));
+            height: auto;
+            aspect-ratio: 1 / 1;
+            touch-action: none;
+        }
+
+        #startBtn,
+        .control-btn {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
         }
 
         #gameControls {
@@ -219,10 +233,18 @@
                 <button id="startBtn">Start</button>
             </div>
             <div class="controls">
-                <button id="up" class="control-btn" onclick="changeDirectionByButton('up')">↑</button>
-                <button id="left" class="control-btn" onclick="changeDirectionByButton('left')">←</button>
-                <button id="right" class="control-btn" onclick="changeDirectionByButton('right')">→</button>
-                <button id="down" class="control-btn" onclick="changeDirectionByButton('down')">↓</button>
+                <button id="up" class="control-btn" aria-label="Move up" onclick="changeDirectionByButton('up')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                </button>
+                <button id="left" class="control-btn" aria-label="Move left" onclick="changeDirectionByButton('left')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                </button>
+                <button id="right" class="control-btn" aria-label="Move right" onclick="changeDirectionByButton('right')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+                <button id="down" class="control-btn" aria-label="Move down" onclick="changeDirectionByButton('down')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                </button>
             </div>
         </div>
     </div>

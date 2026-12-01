@@ -372,6 +372,58 @@
             0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
             100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
         }
+
+        @media (max-width: 640px) {
+            .hero {
+                height: 100dvh;
+                padding: 16px;
+            }
+            .name {
+                font-size: clamp(2.4rem, 11vw, 3.6rem);
+                margin-bottom: 1.25rem;
+            }
+            .reveal-btn {
+                padding: 0.9rem 1.75rem;
+                font-size: 1.1rem;
+                min-height: 48px;
+                touch-action: manipulation;
+            }
+            .cake {
+                transform: scale(0.88);
+            }
+            .birthday-card {
+                padding: 1.5rem 1.25rem;
+                width: 92%;
+                max-height: 88dvh;
+                overflow-y: auto;
+            }
+            .card-title {
+                font-size: 1.85rem;
+                margin-bottom: 1rem;
+            }
+            .message {
+                font-size: 0.96rem;
+                line-height: 1.65;
+                margin-bottom: 1.25rem;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+                margin: 1.25rem 0;
+            }
+            .stat {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.75rem;
+                padding: 0.75rem 1rem;
+            }
+            .stat-icon {
+                margin-bottom: 0;
+                display: flex;
+                align-items: center;
+            }
+        }
     </style>
 </head>
 <body>
@@ -381,7 +433,10 @@
         <h1>HAPPY BIRTHDAY</h1>
         <div class="name">Dear</div>
         
-        <button class="reveal-btn" id="cutCakeBtn">Let's Cut the Cake! 🎂</button>
+        <button class="reveal-btn" id="cutCakeBtn" style="display:inline-flex;align-items:center;gap:10px;">
+            Let's Cut the Cake!
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>
+        </button>
         
         <div class="cake-container" id="cakeContainer">
             <div class="cake">
@@ -403,7 +458,10 @@
     </div>
     
     <div class="birthday-card" id="birthdayCard">
-        <div class="card-title">To The Most Beautiful Soul ✨</div>
+        <div class="card-title">
+            To The Most Beautiful Soul
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-4px;margin-left:6px" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        </div>
         <div class="message">
             <p>Dearest <strong>Dear</strong>,</p>
             <p>On your special day, may your world be filled with as much joy and happiness as you bring to others!</p>
@@ -411,15 +469,21 @@
         </div>
         <div class="stats">
             <div class="stat">
-                <div class="stat-icon">💖</div>
+                <div class="stat-icon">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="#FF69B4" stroke="#FF1493" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </div>
                 <div>Love +∞</div>
             </div>
             <div class="stat">
-                <div class="stat-icon">✨</div>
+                <div class="stat-icon">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF69B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </div>
                 <div>Sparkle MAX</div>
             </div>
             <div class="stat">
-                <div class="stat-icon">🌹</div>
+                <div class="stat-icon">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF69B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9"/><path d="M7.5 12H9"/><path d="M16.5 12H15"/><path d="M12 16.5V15"/><path d="m8 8 1.88 1.88"/><path d="M14.12 9.88 16 8"/><path d="m8 16 1.88-1.88"/><path d="M14.12 14.12 16 16"/></svg>
+                </div>
                 <div>Beauty 100%</div>
             </div>
         </div>
@@ -496,13 +560,14 @@
             }
 
             createHearts() {
-                const heartSymbols = ['💖', '💗', '💓', '💘', '💝', '💞'];
+                const heartColors = ['#FF69B4', '#FF1493', '#FFB6C1', '#fb7185', '#f472b6'];
                 for (let i = 0; i < 30; i++) {
                     const heart = document.createElement('div');
                     heart.className = 'hearts';
-                    heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    const color = heartColors[Math.floor(Math.random() * heartColors.length)];
+                    const size = Math.round(Math.random() * 18 + 16);
+                    heart.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
                     heart.style.left = Math.random() * 100 + 'vw';
-                    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
                     heart.style.animationDuration = Math.random() * 3 + 2 + 's';
                     document.body.appendChild(heart);
                     setTimeout(() => heart.remove(), 4000);

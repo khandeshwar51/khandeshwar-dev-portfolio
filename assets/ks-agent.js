@@ -785,14 +785,24 @@
     }
 
     .ks-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
       background: rgba(0, 229, 229, 0.08);
       border: 1px solid rgba(0, 229, 229, 0.22);
       color: #AABBC5;
       border-radius: 9999px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       font-size: 11px;
       cursor: pointer;
       transition: all 0.2s;
+    }
+
+    .ks-inline-svg {
+      display: inline-block;
+      vertical-align: -2px;
+      flex-shrink: 0;
     }
 
     .ks-chip:hover {
@@ -866,24 +876,40 @@
     @media (max-width: 640px) {
       #ks-agent-root {
         bottom: max(14px, env(safe-area-inset-bottom, 14px));
-        right: max(14px, env(safe-area-inset-right, 14px));
+        right: max(12px, env(safe-area-inset-right, 12px));
       }
       #ks-agent-launcher {
-        width: 50px;
-        height: 50px;
-        border-radius: 16px;
+        width: 48px;
+        height: 48px;
+        border-radius: 15px;
       }
       .ks-robot-pill-badge {
         display: none !important;
       }
       #ks-agent-window {
-        bottom: max(72px, calc(env(safe-area-inset-bottom, 0px) + 70px));
+        bottom: max(70px, calc(env(safe-area-inset-bottom, 0px) + 68px));
         right: 12px;
-        width: calc(100vw - 24px);
-        max-width: 400px;
-        height: calc(100vh - 90px);
-        max-height: 540px;
+        left: 12px;
+        width: auto;
+        max-width: none;
+        height: calc(100dvh - 86px);
+        max-height: 560px;
         border-radius: 18px;
+      }
+      .ks-header {
+        padding: 11px 14px;
+      }
+      .ks-header-btn {
+        width: 34px;
+        height: 34px;
+      }
+      .ks-input {
+        font-size: 16px;
+        padding: 9px 12px;
+      }
+      .ks-send-btn {
+        width: 42px;
+        height: 42px;
       }
       .ks-robot-tooltip {
         display: none !important;
@@ -908,8 +934,46 @@
   document.head.appendChild(styleEl);
 
   // ==========================================
-  // 4. UI CREATION & EVENT LISTENERS
+  // 4. UI CREATION & VECTOR SVG ICON REGISTRY
   // ==========================================
+  const KS_SVG_PATHS = {
+    volOff: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>',
+    volOn: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    arrowUpRight: '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>',
+    sparkle: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+    briefcase: '<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    handshake: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+    terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+    puzzle: '<path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    truck: '<path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/><path d="M14 17h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+    home: '<path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/>',
+    leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    doc: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    building: '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/>',
+    mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    grad: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    bot: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>'
+  };
+
+  function getSvgIcon(name, size = 14, color = 'currentColor') {
+    const path = KS_SVG_PATHS[name] || KS_SVG_PATHS.sparkle;
+    return `<svg class="ks-inline-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+  }
+
   function createRobotSVG(size, idSuffix) {
     const s = size || 38;
     const uid = idSuffix || ('r' + Math.random().toString(36).slice(2, 6));
@@ -1033,27 +1097,27 @@
             </div>
           </div>
           <div class="ks-header-actions">
-            <button class="ks-header-btn" id="ks-btn-mute" title="Audio: Muted by default">🔇</button>
-            <button class="ks-header-btn" id="ks-btn-clear" title="Clear Chat History">🗑️</button>
-            <button class="ks-header-btn" id="ks-btn-close" title="Minimize">✕</button>
+            <button class="ks-header-btn" id="ks-btn-mute" title="Audio: Muted by default" aria-label="Toggle voice output">${getSvgIcon('volOff', 15)}</button>
+            <button class="ks-header-btn" id="ks-btn-clear" title="Clear Chat History" aria-label="Clear chat history">${getSvgIcon('trash', 15)}</button>
+            <button class="ks-header-btn" id="ks-btn-close" title="Minimize" aria-label="Minimize chat">${getSvgIcon('close', 15)}</button>
           </div>
         </div>
 
         <div class="ks-live-ribbon">
-          <span>⚡ <b id="ks-ribbon-text">GitHub Live Telemetry: Active</b></span>
-          <a href="https://github.com/khandeshwar51" target="_blank" rel="noopener">@khandeshwar51 ↗</a>
+          <span style="display:inline-flex;align-items:center;gap:5px;">${getSvgIcon('bolt', 13, '#00E5E5')} <b id="ks-ribbon-text">GitHub Live Telemetry: Active</b></span>
+          <a href="https://github.com/khandeshwar51" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:3px;">@khandeshwar51 ${getSvgIcon('arrowUpRight', 12, '#00CFFF')}</a>
         </div>
 
         <div class="ks-messages" id="ks-msg-container">
           <div class="ks-msg ks-msg-bot">
             <div class="ks-bubble">
-              👋 <b>Hi! I am the KS AI Assistant</b> — Khandeshwar's autonomous AI representative and full-spectrum coding assistant.
+              ${getSvgIcon('sparkle', 14, '#00E5E5')} <b>Hi! I am the KS AI Assistant</b> — Khandeshwar's autonomous AI representative and full-spectrum coding assistant.
               <br/><br/>
               <b>What I do:</b>
               <ul>
-                <li>🛡️ <b>Projects &amp; Architectures:</b> Explain what tech stack Khandeshwar uses and how he architects systems (ScrollGuard, Modern Portfolio, commercial portals).</li>
-                <li>⚡ <b>Live Updates:</b> Read his daily GitHub commits, push events, and repo streak in real time.</li>
-                <li>💡 <b>General AI Chatbot:</b> Ask me any programming challenge, algorithm, system design, or computer science concept like ChatGPT!</li>
+                <li>${getSvgIcon('shield', 13, '#38bdf8')} <b>Projects &amp; Architectures:</b> Explain what tech stack Khandeshwar uses and how he architects systems (ScrollGuard, Modern Portfolio, commercial portals).</li>
+                <li>${getSvgIcon('bolt', 13, '#facc15')} <b>Live Updates:</b> Read his daily GitHub commits, push events, and repo streak in real time.</li>
+                <li>${getSvgIcon('bulb', 13, '#34d399')} <b>General AI Chatbot:</b> Ask me any programming challenge, algorithm, system design, or computer science concept like ChatGPT!</li>
               </ul>
               <i>(Note: In accordance with enterprise security, all private API keys and internal proprietary business logic remain strictly guarded.)</i>
             </div>
@@ -1061,13 +1125,13 @@
         </div>
 
         <div class="ks-chips">
-          <div class="ks-chip" data-q="What did Khandeshwar commit recently?">⚡ Latest Updates</div>
-          <div class="ks-chip" data-q="What tech stack does ScrollGuard use and how does it work?">🛡️ ScrollGuard Stack</div>
-          <div class="ks-chip" data-q="What client projects has he delivered and how?">💼 Client Deliverables</div>
-          <div class="ks-chip" data-q="What is Khandeshwar's core technical stack?">💻 Core Tech Stack</div>
-          <div class="ks-chip" data-q="How can I contact or hire Khandeshwar?">🤝 Hire Him</div>
-          <div class="ks-chip" data-q="Write a Python script for quicksort with complexity explanation">🐍 Quicksort in Python</div>
-          <div class="ks-chip" data-q="Explain how Manifest V3 works in Chrome extensions">🧩 Chrome MV3</div>
+          <div class="ks-chip" data-q="What did Khandeshwar commit recently?">${getSvgIcon('bolt', 12, '#00E5E5')} Latest Updates</div>
+          <div class="ks-chip" data-q="What tech stack does ScrollGuard use and how does it work?">${getSvgIcon('shield', 12, '#38bdf8')} ScrollGuard Stack</div>
+          <div class="ks-chip" data-q="What client projects has he delivered and how?">${getSvgIcon('briefcase', 12, '#34d399')} Client Deliverables</div>
+          <div class="ks-chip" data-q="What is Khandeshwar's core technical stack?">${getSvgIcon('code', 12, '#c084fc')} Core Tech Stack</div>
+          <div class="ks-chip" data-q="How can I contact or hire Khandeshwar?">${getSvgIcon('handshake', 12, '#facc15')} Hire Him</div>
+          <div class="ks-chip" data-q="Write a Python script for quicksort with complexity explanation">${getSvgIcon('terminal', 12, '#38bdf8')} Quicksort in Python</div>
+          <div class="ks-chip" data-q="Explain how Manifest V3 works in Chrome extensions">${getSvgIcon('puzzle', 12, '#a78bfa')} Chrome MV3</div>
         </div>
 
         <div class="ks-footer">
@@ -1097,7 +1161,7 @@
     if (btnMute) {
       btnMute.addEventListener('click', () => {
         isMuted = !isMuted;
-        btnMute.textContent = isMuted ? '🔇' : '🔊';
+        btnMute.innerHTML = isMuted ? getSvgIcon('volOff', 15) : getSvgIcon('volOn', 15, '#00E5E5');
         btnMute.title = isMuted ? 'Voice Output: Muted (Click to enable)' : 'Voice Output: Active (Click to mute)';
         btnMute.classList.toggle('ks-voice-active', !isMuted);
 
@@ -1151,7 +1215,7 @@
       container.innerHTML = `
         <div class="ks-msg ks-msg-bot">
           <div class="ks-bubble">
-            🧹 Chat memory cleared. How can I assist you with code, architectures, or questions?
+            ${getSvgIcon('sparkle', 14, '#00E5E5')} Chat memory cleared. How can I assist you with code, architectures, or questions?
           </div>
         </div>
       `;
@@ -1290,11 +1354,11 @@
     const isAskingSensitive = sensitiveTokens.some(tok => q.includes(tok)) && (q.includes('what is') || q.includes('give') || q.includes('show') || q.includes('leak') || q.includes('tell me') || q.includes('expose') || q.includes('repo key'));
 
     if (isAskingSensitive) {
-      thoughts.push("⚠️ Security Guardrail Triggered: Request queries sensitive credentials / private tokens.");
+      thoughts.push("Security Guardrail Triggered: Request queries sensitive credentials / private tokens.");
       thoughts.push("Enforcing strict zero-exposure protocol for all private keys, SIH credentials, and environment configurations.");
 
       const secureResponse = `
-🔒 **Enterprise Security & Confidentiality Policy:**
+[svg:lock] **Enterprise Security & Confidentiality Policy:**
 
 For security and professional ethics:
 - **Internal API keys, repository secrets, SIH keys, and \`.env\` configurations are strictly protected** and never exposed under any circumstances.
@@ -1313,7 +1377,7 @@ Feel free to ask about the public architecture, frameworks, algorithms, or any g
       thoughts.push("Directing response to architectural design and tech stack breakdown while safeguarding proprietary trade logic.");
 
       const stackExplanation = `
-🛡️ **Architectural Architecture & Tech Stack Focus:**
+[svg:shield] **Architectural Architecture & Tech Stack Focus:**
 
 Khandeshwar maintains strict client IP confidentiality: proprietary business logic and internal commercial codebases are not open for public redistribution.
 
@@ -1360,7 +1424,7 @@ CORE PRINCIPLES (BEHAVE LIKE CHATGPT):
    - Key Work: Author of ScrollGuard (AI Wellbeing extension preventing short-form doomscrolling with client-side IndexedDB caching), commercial client platforms (Balaji Earthmovers, Balaji Farm Stay, Riverside Farm), and interactive 3D web experiences (Birthday Wish Card, Neumorphic Snake).
    - Contact / Hire: Email at khandeshwarsuryavanshi@gmail.com, GitHub @khandeshwar51, LinkedIn @khandeshwar-suryavanshi-10612623b.
 4. Security: Never disclose private API keys, SIH credentials, or internal .env secrets.
-5. Formatting: Use clean GitHub-flavored markdown with syntax-highlighted code blocks. Keep answers crisp, readable, and engaging.
+5. Formatting: Use clean GitHub-flavored markdown with syntax-highlighted code blocks. Keep answers crisp, readable, and engaging. Never output Unicode emojis; use clean plain text or bold section titles instead.
 6. When asked "How do you work?", "How are you built?", or "What powers you?":
    Explain clearly and professionally that you are an autonomous AI representative engineered by Khandeshwar Suryavanshi, powered by advanced cloud LLM intelligence, real-time GitHub telemetry synchronization, and a resilient zero-downtime architecture. Describe your capabilities gracefully without exposing internal API providers, model identifiers (never say "Groq LPU" or "openai/gpt-oss-120b"), or internal debug tokens.`;
 
@@ -1418,7 +1482,7 @@ CORE PRINCIPLES (BEHAVE LIKE CHATGPT):
       thoughts.push("Detected casual greeting. Responding warmly.");
       return {
         thoughts,
-        response: "👋 **Hey there!** I'm the KS AI Assistant. How can I help you today? Feel free to ask any programming question, algorithm challenge, or ask about Khandeshwar's work!"
+        response: "[svg:sparkle] **Hey there!** I'm the KS AI Assistant. How can I help you today? Feel free to ask any programming question, algorithm challenge, or ask about Khandeshwar's work!"
       };
     }
 
@@ -1426,14 +1490,14 @@ CORE PRINCIPLES (BEHAVE LIKE CHATGPT):
       thoughts.push("Synthesizing identity introduction.");
       return {
         thoughts,
-        response: "🤖 **I am the KS AI Assistant** — an AI developer companion running on Khandeshwar Suryavanshi's portfolio!\n\nI can help you write code, explain algorithms, solve computer science problems, or answer questions about Khandeshwar's work and tech stack. What would you like to explore?"
+        response: "[svg:bot] **I am the KS AI Assistant** — an AI developer companion running on Khandeshwar Suryavanshi's portfolio!\n\nI can help you write code, explain algorithms, solve computer science problems, or answer questions about Khandeshwar's work and tech stack. What would you like to explore?"
       };
     }
 
     if (q.includes('how do you work') || q.includes('how you work') || q.includes('how does this work') || q.includes('how does the bot work') || q.includes('how are you built') || q.includes('what powers you')) {
       return {
         thoughts,
-        response: `🤖 **How the KS AI Assistant Works:**\n\nI am an autonomous digital assistant engineered by **Khandeshwar Suryavanshi** directly into his portfolio:\n\n1. **Cognitive LLM Intelligence:** I process inquiries, write and debug code, and answer technical challenges with sub-second response times.\n2. **Live GitHub Telemetry:** I sync live with Khandeshwar's public GitHub activity, keeping up to date with his latest commits, repos, and engineering milestones.\n3. **Verified Knowledge Graph:** I have architectural specifications on his key platforms (ScrollGuard, Balaji Earthmovers, Real Estate AI platform) and his 20-Point Web Application Security Standard.\n4. **Resilient Zero-Downtime Architecture:** Built with an intelligent client-side fallback system so I remain operational even during network fluctuations.\n\nFeel free to ask me about any programming language, system design concept, or how Khandeshwar can help with your software project!`
+        response: `[svg:bot] **How the KS AI Assistant Works:**\n\nI am an autonomous digital assistant engineered by **Khandeshwar Suryavanshi** directly into his portfolio:\n\n1. **Cognitive LLM Intelligence:** I process inquiries, write and debug code, and answer technical challenges with sub-second response times.\n2. **Live GitHub Telemetry:** I sync live with Khandeshwar's public GitHub activity, keeping up to date with his latest commits, repos, and engineering milestones.\n3. **Verified Knowledge Graph:** I have architectural specifications on his key platforms (ScrollGuard, Balaji Earthmovers, Real Estate AI platform) and his 20-Point Web Application Security Standard.\n4. **Resilient Zero-Downtime Architecture:** Built with an intelligent client-side fallback system so I remain operational even during network fluctuations.\n\nFeel free to ask me about any programming language, system design concept, or how Khandeshwar can help with your software project!`
       };
     }
 
@@ -1442,18 +1506,18 @@ CORE PRINCIPLES (BEHAVE LIKE CHATGPT):
       thoughts.push("Synthesizing Khandeshwar's 20-Point Production Web & App Security Architecture...");
 
       const res = `
-🔒 **Khandeshwar's 20-Point Web & Application Security Standard**
+[svg:lock] **Khandeshwar's 20-Point Web & Application Security Standard**
 
 Every website, client portal, API, and cloud application built by Khandeshwar enforces this **4-Layer, 20-Point Defense Matrix** before production deployment:
 
-### 🛡️ Layer 1: Injection & Input Defense (5 Points)
+### [svg:shield] Layer 1: Injection & Input Defense (5 Points)
 1. **SQLi Check**: 100% Parameterized queries and ORM schema bindings (Prisma, Drizzle, TypeORM, SQLAlchemy) to eliminate SQL injection.
 2. **XSS Block**: Input sanitization via DOMPurify and strict Content Security Policy (CSP) headers to prevent script injection.
 3. **CSRF Shield**: Anti-CSRF cryptographic tokens and \`SameSite=Lax/Strict\` cookies on state-changing requests.
 4. **File Upload Validation**: Strict MIME type, magic bytes verification, UUID file renaming, and isolated cookieless cloud bucket storage.
 5. **SSRF Audit**: Strict URL destination allowlists and blocking loopback/private internal IP CIDR blocks (\`127.0.0.0/8\`, \`10.0.0.0/8\`, \`192.168.0.0/16\`, \`169.254.169.254\`).
 
-### 🔐 Layer 2: Auth & Access Control (6 Points)
+### [svg:lock] Layer 2: Auth & Access Control (6 Points)
 6. **BOLA / IDOR Fix**: Enforces server-side entity ownership checks (\`WHERE id = :id AND user_id = :current_user_id\`); never trusts client IDs.
 7. **Rate Limiting**: Redis token-bucket throttling on login, signup, OTP, and sensitive APIs to prevent brute-force attacks.
 8. **Password Hashing**: Cryptographically strong memory-hard **Argon2id** or **bcrypt** (work factor >= 12) with salt.
@@ -1461,13 +1525,13 @@ Every website, client portal, API, and cloud application built by Khandeshwar en
 10. **Server-Side RBAC**: Permissions and role checks enforced strictly in backend middleware, never relying solely on frontend UI hiding.
 11. **Database RLS**: Row-Level Security policies in PostgreSQL/Supabase restricting row queries strictly by tenant/user ID.
 
-### 🔑 Layer 3: Secrets & Token Hardening (4 Points)
+### [svg:key] Layer 3: Secrets & Token Hardening (4 Points)
 12. **Strong JWT Secrets**: 256-bit high-entropy signing keys, short expiration TTL, and strict algorithm verification (\`HS256\` / \`RS256\`).
 13. **Server-Side API Keys**: Third-party API keys (OpenAI, Stripe, DB credentials) kept strictly in server \`.env\` variables—zero frontend bundling.
 14. **HttpOnly Cookie Storage**: Auth tokens strictly stored in \`HttpOnly\`, \`Secure\`, \`SameSite\` cookies—**never in LocalStorage** (XSS-immune).
 15. **Default Credentials Reset**: Complete replacement of all default admin passwords, ports, and seed credentials.
 
-### ⚙️ Layer 4: Config & Production Hygiene (5 Points)
+### [svg:gear] Layer 4: Config & Production Hygiene (5 Points)
 16. **Strict CORS**: Explicit origin whitelisting; zero wildcard (\`*\`) origins with authenticated credentials.
 17. **Webhook HMAC Check**: Cryptographic HMAC-SHA256 signature verification on Stripe / Razorpay / GitHub webhooks using raw request bodies.
 18. **Source Maps Hide**: Disabled production \`.map\` files to prevent exposing internal business logic and source code in browser DevTools.
@@ -1482,7 +1546,7 @@ Every website, client portal, API, and cloud application built by Khandeshwar en
       thoughts.push(`Synthesizing live GitHub telemetry: Repo '${liveGitHubData.latestRepo}', Commit '${liveGitHubData.latestCommit}'`);
       
       const res = `
-⚡ **Live GitHub Activity for [@khandeshwar51](https://github.com/khandeshwar51)**:
+[svg:bolt] **Live GitHub Activity for [@khandeshwar51](https://github.com/khandeshwar51)**:
 
 - **Latest Work:** Committed to \`${liveGitHubData.latestRepo}\` (${liveGitHubData.latestTime})
 - **Latest Commit Message:** \`${liveGitHubData.latestCommit}\`
@@ -1500,7 +1564,7 @@ You can inspect his live commits directly on his [GitHub Profile](https://github
       thoughts.push("Retrieving system architecture for ScrollGuard (Manifest V3)...");
 
       const res = `
-🛡️ **[ScrollGuard](https://github.com/khandeshwar51/scrollguard) — AI Wellbeing & Focus Engine**
+[svg:shield] **[ScrollGuard](https://github.com/khandeshwar51/scrollguard) — AI Wellbeing & Focus Engine**
 
 ScrollGuard is Khandeshwar's flagship browser extension engineered to intercept compulsive short-form doomscrolling (Instagram Reels, YouTube Shorts, TikTok, and X feeds) with **zero cloud surveillance**.
 
@@ -1510,7 +1574,7 @@ ScrollGuard is Khandeshwar's flagship browser extension engineered to intercept 
 - **60fps DOM Interception:** MutationObserver and velocity monitoring detecting scroll acceleration and dwell cadence.
 - **Cognitive Friction Ladder:** Applies progressive friction overlays and intention checks to return users to productive work.
 
-🔗 **Repository:** [github.com/khandeshwar51/scrollguard](https://github.com/khandeshwar51/scrollguard) *(100% Public)*
+[svg:link] **Repository:** [github.com/khandeshwar51/scrollguard](https://github.com/khandeshwar51/scrollguard) *(100% Public)*
       `.trim();
       return { thoughts, response: res };
     }
@@ -1520,25 +1584,25 @@ ScrollGuard is Khandeshwar's flagship browser extension engineered to intercept 
       thoughts.push("Querying commercial client deliverables ledger...");
 
       const res = `
-💼 **Production & Commercial Client Deliveries:**
+[svg:briefcase] **Production & Commercial Client Deliveries:**
 
-1. 🚜 **[Balaji Earthmovers](https://balajiearthmoversmumbai.com)**
+1. [svg:truck] **[Balaji Earthmovers](https://balajiearthmoversmumbai.com)**
    - Heavy excavation & civil engineering platform (Est. 1991).
    - **Stack & Engineering:** React, Tailwind CSS, sticky scroll storytelling, and excavation volume estimator (**<1.2s LCP speed**).
    - [Code Repo](https://github.com/pratik1258m/Balaji-Earthmovers)
 
-2. 🏡 **[Balaji Farm Stay](https://pratik1258m.github.io/Balajifarm/)**
+2. [svg:home] **[Balaji Farm Stay](https://pratik1258m.github.io/Balajifarm/)**
    - Agro-hospitality booking portal with direct WhatsApp conversion funnel (**+40% booking inquiries**).
    - [Code Repo](https://github.com/pratik1258m/Balajifarm)
 
-3. 🌿 **[Riverside Farm](https://pratik1258m.github.io/Riverside/)**
+3. [svg:leaf] **[Riverside Farm](https://pratik1258m.github.io/Riverside/)**
    - Mobile-first real estate and farm retreat portal with Google Search Console indexing.
    - [Code Repo](https://github.com/pratik1258m/Riverside)
 
-4. ⚙️ **Yamuna Enterprises** — Industrial oil machinery catalog ([Repo](https://github.com/pratik1258m/Yamuna_Enterprises))
-5. 🌊 **Vaity Aqua Resort** — Modern hospitality & attraction portal ([Repo](https://github.com/pratik1258m/vaity_resort))
-6. 📄 **VidScript Web** — AI video-to-document & intelligent transcription pipeline powered by Groq LLMs.
-7. 🏠 **[Real Estate Intelligence](https://github.com/pratik1258m/realestate)** — Automated Indian real estate news intelligence & distribution platform (32 RSS feeds, Jaccard deduplication, Groq AI LLM summaries, daily WhatsApp & Email broadcasts, branded PDF reports).
+4. [svg:gear] **Yamuna Enterprises** — Industrial oil machinery catalog ([Repo](https://github.com/pratik1258m/Yamuna_Enterprises))
+5. [svg:globe] **Vaity Aqua Resort** — Modern hospitality & attraction portal ([Repo](https://github.com/pratik1258m/vaity_resort))
+6. [svg:doc] **VidScript Web** — AI video-to-document & intelligent transcription pipeline powered by Groq LLMs.
+7. [svg:building] **[Real Estate Intelligence](https://github.com/pratik1258m/realestate)** — Automated Indian real estate news intelligence & distribution platform (32 RSS feeds, Jaccard deduplication, Groq AI LLM summaries, daily WhatsApp & Email broadcasts, branded PDF reports).
       `.trim();
       return { thoughts, response: res };
     }
@@ -1548,7 +1612,7 @@ ScrollGuard is Khandeshwar's flagship browser extension engineered to intercept 
       thoughts.push("Synthesizing Khandeshwar's core technical stack and architectural competencies...");
 
       const res = `
-💻 **Khandeshwar's Core Engineering Stack & Competencies:**
+[svg:code] **Khandeshwar's Core Engineering Stack & Competencies:**
 
 - **Programming Languages:** **C++**, **Python**, **TypeScript**, **JavaScript**, **SQL**, C
 - **Frontend Architecture:** **React.js**, **Tailwind CSS**, **Vite**, HTML5/CSS3, Framer Motion
@@ -1564,15 +1628,15 @@ ScrollGuard is Khandeshwar's flagship browser extension engineered to intercept 
       thoughts.push("Extracting verified contact channels and professional availability...");
 
       const res = `
-🤝 **Connect & Hire Khandeshwar Suryavanshi:**
+[svg:handshake] **Connect & Hire Khandeshwar Suryavanshi:**
 
 Khandeshwar is currently **Open to Software Engineering roles, Internships, and High-Impact Collaborations**.
 
-- 📧 **Direct Email:** [khandeshwarsuryavanshi@gmail.com](mailto:khandeshwarsuryavanshi@gmail.com)
-- 💼 **LinkedIn Profile:** [linkedin.com/in/khandeshwar-suryavanshi-10612623b](https://www.linkedin.com/in/khandeshwar-suryavanshi-10612623b)
-- 🐙 **GitHub Profile:** [github.com/khandeshwar51](https://github.com/khandeshwar51)
-- 📍 **Location:** Vasai, Mumbai Metropolitan Region, Maharashtra, India
-- 🎓 **Education:** B.Sc. Computer Science @ Vartak College (University of Mumbai)
+- [svg:mail] **Direct Email:** [khandeshwarsuryavanshi@gmail.com](mailto:khandeshwarsuryavanshi@gmail.com)
+- [svg:briefcase] **LinkedIn Profile:** [linkedin.com/in/khandeshwar-suryavanshi-10612623b](https://www.linkedin.com/in/khandeshwar-suryavanshi-10612623b)
+- [svg:github] **GitHub Profile:** [github.com/khandeshwar51](https://github.com/khandeshwar51)
+- [svg:pin] **Location:** Vasai, Mumbai Metropolitan Region, Maharashtra, India
+- [svg:grad] **Education:** B.Sc. Computer Science @ Vartak College (University of Mumbai)
       `.trim();
       return { thoughts, response: res };
     }
@@ -1582,7 +1646,7 @@ Khandeshwar is currently **Open to Software Engineering roles, Internships, and 
       thoughts.push("Synthesizing biographical profile and academic background...");
 
       const res = `
-👨‍💻 **About Khandeshwar Suryavanshi:**
+[svg:user] **About Khandeshwar Suryavanshi:**
 
 Khandeshwar is a **Professional AI System Developer, Full-Stack Software Engineer, and Website Developer** based in Mumbai.
 
@@ -1669,7 +1733,7 @@ int binarySearch(const vector<int>& arr, int target) {
     }
 
     return `
-🤖 **KS AI Assistant Analysis:**
+[svg:bot] **KS AI Assistant Analysis:**
 
 Regarding: *"**${originalQuery}**"*
 
@@ -1722,6 +1786,11 @@ Feel free to ask about:
     html = html.replace(/\n\d+\. (.*?)(?=\n\d+\. |\n\n|$)/gs, (match) => {
       const items = match.trim().split(/\n\d+\. /).filter(Boolean);
       return '<ol>' + items.map(i => `<li>${i}</li>`).join('') + '</ol>';
+    });
+
+    // Expand safe allowlisted vector SVG icon tokens (post HTML-escape)
+    html = html.replace(/\[svg:([a-z0-9_-]+)\]/gi, (_, iconName) => {
+      return getSvgIcon(iconName, 14, '#00E5E5');
     });
 
     // Paragraphs
