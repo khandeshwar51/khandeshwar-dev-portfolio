@@ -6,6 +6,7 @@
   "scripts": {
     "seo": "node scripts/seo-automation/runner.js",
     "seo:audit": "node scripts/seo-automation/runner.js audit",
+    "seo:live": "node scripts/seo-automation/runner.js live",
     "seo:post": "node scripts/seo-automation/runner.js post",
     "seo:rank": "node scripts/seo-automation/runner.js rank",
     "seo:review": "node scripts/seo-automation/runner.js review",

@@ -101,6 +101,10 @@ function runAudit() {
   console.log(allPassed ? '🎉 OVERALL SCORE: 100/100 (PERFECT SEO INTEGRITY)' : '⚠️ SOME WARNINGS DETECTED');
   console.log('====================================================\n');
 
+  if (!allPassed) {
+    process.exitCode = 1;
+  }
+
   return allPassed;
 }
 

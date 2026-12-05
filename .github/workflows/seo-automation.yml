@@ -1,0 +1,44 @@
+name: Weekly SEO & Live Site Automation
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Every Monday at 04:00 UTC (09:30 AM IST)
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-audit-and-monitor:
+    name: SEO Audit, Live Probe & GBP Weekly Brief
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run 100-Point Technical SEO Audit
+        run: |
+          node scripts/seo-automation/runner.js audit
+
+      - name: Probe Live Netlify Endpoints & Security Headers
+        run: |
+          node scripts/seo-automation/runner.js live
+
+      - name: Generate Weekly Google Business Profile Update
+        run: |
+          {
+            echo "## Weekly Google Business Profile Post"
+            echo '```text'
+            node scripts/seo-automation/runner.js post
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

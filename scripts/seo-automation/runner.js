@@ -7,6 +7,7 @@
  * 
  * Commands:
  *   audit    - Run 100-point Technical & On-Page SEO Audit
+ *   live     - Probe live production URLs, sitemap, robots.txt & CSP headers
  *   post     - Generate / Schedule this week's Google Business Profile post
  *   rank     - Display the 40 Mumbai Keyword SERP & Ranking Matrix
  *   review   - Generate a one-click WhatsApp client review request link
@@ -14,13 +15,16 @@
  */
 
 const { runAudit } = require('./audit');
+const { runLiveCheck } = require('./live-check');
 const { getCurrentWeekPost, getPostByWeek, displayPost } = require('./gbp-scheduler');
 const { displayRankDashboard } = require('./rank-monitor');
 const { generateReviewFunnel, displayFunnel } = require('./review-dispatcher');
 
 const command = (process.argv[2] || 'all').toLowerCase();
 
-console.clear();
+if (process.stdout.isTTY) {
+  console.clear();
+}
 console.log('╔════════════════════════════════════════════════════════════════╗');
 console.log('║   ⚡ KHANDESHWAR SURYAVANSHI — AUTONOMOUS SEO RANKING ENGINE  ║');
 console.log('╚════════════════════════════════════════════════════════════════╝\n');
@@ -28,6 +32,10 @@ console.log('╚═════════════════════�
 switch (command) {
   case 'audit':
     runAudit();
+    break;
+
+  case 'live':
+    runLiveCheck();
     break;
 
   case 'post': {
